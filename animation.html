@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.2. Анимированная модель</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>2.2. Анимированная модель</b>. </div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+const { scene, run } = setup({ pos: [4, 2, 5] });
+const { object, model, animations } = await load('cow', 3); scene.add(object);
+scene.add(new THREE.GridHelper(10, 20));
+object.position.y = 1.2;
+const mixer = new THREE.AnimationMixer(model); let current;
+const play = name => { current?.fadeOut(0.3); current = mixer.clipAction(THREE.AnimationClip.findByName(animations, name)).reset().fadeIn(0.3).play(); };
+const bar = document.querySelector('.ui');
+for (const [name, label] of [['Idle', 'Стоять'], ['Walk', 'Идти'], ['Gallop', 'Бежать'], ['Eating', 'Есть']]) {
+  const b = document.createElement('button'); b.textContent = label; b.onclick = () => play(name); bar.append(' ', b);
+}
+play('Idle');
+run(dt => mixer.update(dt));
+</script></body></html>

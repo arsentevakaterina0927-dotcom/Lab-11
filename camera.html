@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.4. Камера и логарифмический буфер</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>2.4. Камера и логарифмический буфер</b>. Колесом или двумя пальцами отдаляйте камеру: видны объекты очень разных размеров.</div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+const { scene, run, controls } = setup({ pos: [0, 2, 8], near: 0.001, far: 1e7, log: true });
+controls.minDistance = 0.01; controls.maxDistance = 1e6;
+[0.01, 1, 100, 10000].forEach((s, i) => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(s, 32, 16), new THREE.MeshStandardMaterial({ color: [0xffd166, 0xe63946, 0x06d6a0, 0x4895ef][i] }));
+  m.position.set(s * 3 - 3, 0, -s * 4); scene.add(m);
+});
+run();
+</script></body></html>

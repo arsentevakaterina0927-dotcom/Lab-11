@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1. Текст</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>1. Текст</b>. </div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+const { scene, run } = setup({ pos: [0, 0, 7] });
+const font = await new FontLoader().loadAsync('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json');
+const g = new TextGeometry('Three.js Lab 11', { font, size: 0.6, depth: 0.2 }); g.center();
+const text = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xffd166 }));
+scene.add(text);
+run((dt, t) => { text.rotation.y = Math.sin(t) * 0.5; });
+</script></body></html>

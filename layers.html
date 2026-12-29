@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.3. Паттерн и слои</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>2.3. Паттерн и слои</b>. Кнопки включают и выключают слои.</div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+const { scene, camera, run } = setup({ pos: [6, 6, 10] });
+const colors = [0xe63946, 0x06d6a0, 0x4895ef], items = [], geo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+camera.layers.enableAll();
+for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) {
+  const n = Math.abs(x + z) % 3;
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: colors[n] }));
+  m.position.set(x, 0, z); m.layers.set(n); scene.add(m); items.push(m);
+}
+scene.traverse(o => { if (o.isLight) o.layers.enableAll(); });
+['Красный', 'Зелёный', 'Синий'].forEach((label, i) => {
+  const b = document.createElement('button'); b.textContent = label; b.onclick = () => camera.layers.toggle(i);
+  document.querySelector('.ui').append(' ', b);
+});
+run((dt, t) => items.forEach(m => { m.position.y = Math.sin(t * 2 + (m.position.x + m.position.z) * 0.6) * 0.5; }));
+</script></body></html>

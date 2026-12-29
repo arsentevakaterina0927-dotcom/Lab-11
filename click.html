@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.5. Выбор объектов</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>2.5. Выбор объектов</b>. Нажмите на фигуру. Аналог примера с raycasting.</div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+const { scene, camera, renderer, run } = setup({ pos: [0, 0, 9] });
+const items = [];
+for (let i = 0; i < 40; i++) {
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4), new THREE.MeshStandardMaterial({ color: 0x4895ef, flatShading: true }));
+  m.position.set(Math.random() * 8 - 4, Math.random() * 6 - 3, Math.random() * 4 - 2); scene.add(m); items.push(m);
+}
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', e => {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(items)[0];
+  if (hit) { hit.object.material.color.set(0xffd166); hit.object.scale.multiplyScalar(1.2); }
+});
+run(dt => items.forEach(m => { m.rotation.x += dt; }));
+</script></body></html>

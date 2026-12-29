@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.5. Снегопад с Сантой</title>
+<style>body{margin:0;overflow:hidden;background:#14213d}.ui{position:fixed;top:8px;left:8px;right:8px;color:#fff;font:14px sans-serif}.ui a{color:#ffd166}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div class="ui"><a href="index.html">Меню</a>. <b>2.5. Снегопад с Сантой</b>. Аналог примера с частицами.</div>
+<script type="module">
+import { THREE, setup, load } from './common.js';
+const { scene, run } = setup({ pos: [0, 1, 7] });
+scene.add((await load('santa', 3)).object);
+const N = 1500, p = new Float32Array(N * 3).map(() => Math.random() * 12 - 6);
+const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05 })));
+run(dt => { for (let i = 1; i < p.length; i += 3) { p[i] -= dt; if (p[i] < -6) p[i] = 6; } geo.attributes.position.needsUpdate = true; });
+</script></body></html>
